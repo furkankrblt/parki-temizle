@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Parkı Temizle!</title>
+  <script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
+</head>
+<body>
+  <div id="oyun"></div>
+  <button id="goster">Kayıtlı verileri göster</button>
+  <pre id="veri"></pre>
+
+  <script type="module">
+    document.getElementById("goster").onclick = async () => {
+      const kutu = document.getElementById("veri");
+      try {
+        const dosya = await cjFileBlob("/files/geri-donusum-profiles.txt");
+        kutu.textContent = await dosya.text();
+      } catch (e) {
+        kutu.textContent = "Henüz kayıt yok.";
+      }
+    };
+
+    await cheerpjInit({ version: 17, javaProperties: ["user.home=/files"] });
+    cheerpjCreateDisplay(820, 660, document.getElementById("oyun"));
+    const klasor = location.pathname.replace(/[^/]*$/, "");
+    await cheerpjRunJar("/app" + klasor + "oyun.jar");
+  </script>
+</body>
+</html>
